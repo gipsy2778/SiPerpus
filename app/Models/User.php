@@ -22,11 +22,10 @@ class User extends Authenticatable
      *
      * @return array<string, string>
      */
-    protected function casts(): array
-    {
-        return [
-            'email_verified_at' => 'datetime',
-            'password' => 'hashed',
-        ];
-    }
+    protected $primaryKey = 'npm';
+    public $incrementing = false; // Karena NPM bukan auto-increment
+
+    protected $fillable = [
+        'npm', 'username', 'first_name', 'last_name', 'email', 'password',
+    ];
 }
