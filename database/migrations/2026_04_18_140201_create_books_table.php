@@ -19,7 +19,13 @@ return new class extends Migration
             $table->string('publisher');
             $table->string('city');
             $table->string('cover')->nullable();
-            $table->foreignId('bookshelf_id')->constrained('bookshelfs')->onDelete('cascade');
+            
+            // Relasi yang sudah ada
+            $table->foreignId('bookshelf_id')->constrained('bookshelfs');
+            
+            // TAMBAHKAN baris ini agar sesuai ERD terbaru 
+            $table->foreignId('category_id')->constrained('categories'); 
+            
             $table->timestamps();
         });
     }

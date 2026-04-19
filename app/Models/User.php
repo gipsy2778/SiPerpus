@@ -2,30 +2,26 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
-use Database\Factories\UserFactory;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'email', 'password'])]
-#[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
-    /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
+    // Karena Primary Key kita bukan 'id', tapi 'npm' [cite: 8]
     protected $primaryKey = 'npm';
-    public $incrementing = false; // Karena NPM bukan auto-increment
+
+    // Karena NPM bukan auto-incrementing integer (kita input manual/faker) [cite: 9]
+    public $incrementing = false;
 
     protected $fillable = [
-        'npm', 'username', 'first_name', 'last_name', 'email', 'password',
+        'npm',
+        'username',
+        'first_name',
+        'last_name',
+        'email',
+        'password',
     ];
 }
